@@ -1,0 +1,24 @@
+{
+  "approval_timeout": 300,
+  "approval_mode": "interactive",
+  "log_file": "~/.mcp-sudo/audit.log",
+  "blocked_commands": [
+    "rm -rf /",
+    "rm -rf /*",
+    "dd if=/dev/zero of=/dev/sd",
+    "mkfs",
+    "> /dev/sda",
+    "chmod -R 777 /",
+    "chown -R"
+  ],
+  "blocked_patterns": [
+    "rm\\s+-rf\\s+/[^\\s]*$",
+    ":(){ :|:& };:",
+    "\\|\\s*sh\\s*$",
+    "\\|\\s*bash\\s*$",
+    "curl.*\\|.*sh",
+    "wget.*\\|.*sh"
+  ],
+  "require_reason": true,
+  "max_concurrent_requests": 5
+}
